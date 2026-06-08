@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEN Admissions Screening — International Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f7f7f5;
+    --bg-tertiary: #f0ede8;
+    --text: #1a1a18;
+    --text-secondary: #5a5a57;
+    --text-tertiary: #8a8a87;
+    --border: rgba(0,0,0,0.12);
+    --border-md: rgba(0,0,0,0.22);
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-mid: #85B7EB;
+    --blue-dark: #0C447C;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --green-mid: #97C459;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --coral-mid: #D85A30;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --red-mid: #E24B4A;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f2efe9;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+
+  .page-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    background: var(--blue);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 1.5rem 1.75rem 1.25rem;
+    color: white;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  .main-card {
+    background: var(--bg);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .step-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-dot {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--bg-tertiary);
+    transition: background 0.3s;
+  }
+
+  .step-dot.active { background: var(--blue); }
+  .step-dot.done { background: var(--green-mid); }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .section-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    background: var(--bg);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin: 1.25rem 0 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .pill-red { background: var(--red-light); color: var(--red); }
+  .pill-amber { background: var(--amber-light); color: var(--amber); }
+  .pill-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .pill-green { background: var(--green-light); color: var(--green); }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+  }
+
+  .check-row:last-child { border-bottom: none; }
+  .check-row:hover { background: var(--bg-secondary); margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; border-radius: 4px; }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border-md);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--bg);
+  }
+
+  .check-box.checked {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .check-box.checked::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translate(1px, -1px);
+    display: block;
+  }
+
+  .check-label {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .check-weight {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 3px;
+  }
+
+  .eal-tag { color: var(--amber); font-size: 11px; }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+    margin-top: 12px;
+  }
+
+  .field-label:first-child { margin-top: 0; }
+
+  input[type="text"], select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-md);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(24,95,165,0.15);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a5a57' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+    cursor: pointer;
+  }
+
+  .eal-toggle {
+    display: flex;
+    border: 1px solid var(--border-md);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .eal-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    border: none;
+    background: var(--bg);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .eal-btn:first-child { border-right: 1px solid var(--border-md); }
+  .eal-btn.active { background: var(--blue); color: white; font-weight: 500; }
+  .eal-btn:hover:not(.active) { background: var(--bg-secondary); }
+
+  .info-box {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--blue-dark);
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  .info-box.warn {
+    background: var(--amber-light);
+    border-left-color: var(--amber-mid);
+    color: var(--amber);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-md);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn:hover { background: var(--bg-secondary); }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+
+  .result-band {
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .band-low { background: var(--green-light); border: 1px solid var(--green-mid); }
+  .band-monitor { background: var(--amber-light); border: 1px solid var(--amber-mid); }
+  .band-likely { background: var(--coral-light); border: 1px solid var(--coral-mid); }
+  .band-high { background: var(--red-light); border: 1px solid var(--red-mid); }
+
+  .band-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; opacity: 0.7; }
+  .band-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .band-score { font-size: 36px; font-weight: 600; margin-bottom: 8px; line-height: 1; }
+  .band-score span { font-size: 16px; font-weight: 400; opacity: 0.6; }
+  .band-desc { font-size: 13px; line-height: 1.6; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .metric-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+
+  .metric-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .metric-val { font-size: 20px; font-weight: 600; color: var(--text); }
+
+  .domain-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .domain-name { font-size: 12px; color: var(--text-secondary); width: 130px; flex-shrink: 0; }
+  .domain-bar-wrap { flex: 1; height: 7px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
+  .domain-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+  .domain-pct { font-size: 12px; color: var(--text-secondary); width: 34px; text-align: right; font-weight: 500; }
+
+  .action-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .action-item:last-child { border-bottom: none; }
+  .action-icon { width: 28px; height: 28px; border-radius: 6px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .action-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .action-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  .key-grid { display: grid; gap: 10px; margin-top: 10px; }
+  .key-row { display: flex; align-items: flex-start; gap: 10px; }
+  .key-swatch { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
+  .key-text { font-size: 13px; color: var(--text); }
+  .key-text strong { font-weight: 600; }
+  .key-text span { color: var(--text-secondary); font-size: 12px; }
+
+  .disclaimer {
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .hidden { display: none; }
+
+  .fade-in { animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 500px) {
+    body { padding: 0; }
+    .page-header { border-radius: 0; }
+    .main-card { border-radius: 0; padding: 1.25rem; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .eal-toggle { flex-direction: column; }
+    .eal-btn:first-child { border-right: none; border-bottom: 1px solid var(--border-md); }
+  }
+
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-md);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .print-btn:hover { background: var(--bg-secondary); }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page-wrap { max-width: 100%; }
+    .main-card { box-shadow: none; }
+    .btn-row { display: none; }
+    .hidden { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1><i class="ti ti-clipboard-check" aria-hidden="true"></i> SEN Admissions Screening</h1>
+    <p>Special educational needs probability assessment for international school admissions</p>
+  </div>
+
+  <div class="main-card">
+    <div class="step-bar" id="stepBar">
+      <div class="step-dot active" id="sd0"></div>
+      <div class="step-dot" id="sd1"></div>
+      <div class="step-dot" id="sd2"></div>
+      <div class="step-dot" id="sd3"></div>
+      <div class="step-dot" id="sd4"></div>
+      <div class="step-dot" id="sd5"></div>
+    </div>
+
+    <!-- ── STEP 0: Student Info ── -->
+    <div id="step0" class="fade-in">
+      <div class="step-label">Step 1 of 6 — Student information</div>
+      <h2><i class="ti ti-user" aria-hidden="true" style="color:var(--blue)"></i> Student information</h2>
+      <p class="step-desc">Complete this section before beginning the checklist. All fields inform how results are interpreted.</p>
+
+      <div class="section-card">
+        <div class="field-label">Student name / ID (optional)</div>
+        <input type="text" id="stuName" placeholder="e.g. Student 2024-031">
+
+        <div class="field-label">Age at time of assessment</div>
+        <select id="stuAge">
+          <option value="">Select age range</option>
+          <option>3–5 (Early Years)</option>
+          <option>6–8 (Lower Primary)</option>
+          <option>9–11 (Upper Primary)</option>
+          <option>12–14 (Lower Secondary)</option>
+          <option>15–18 (Upper Secondary)</option>
+        </select>
+
+        <div class="field-label">Year / Grade applying for</div>
+        <input type="text" id="stuGrade" placeholder="e.g. Year 4, Grade 7">
+
+        <div class="field-label">Previous schooling</div>
+        <select id="stuSchool">
+          <option value="">Select</option>
+          <option>International school (same curriculum)</option>
+          <option>International school (different curriculum)</option>
+          <option>National school — home country</option>
+          <option>National school — host country</option>
+          <option>Home educated</option>
+          <option>Limited / interrupted formal schooling</option>
+          <option>No previous schooling</option>
+        </select>
+
+        <div class="field-label">Has a previous SEN diagnosis or report been disclosed?</div>
+        <select id="stuDiag">
+          <option value="">Select</option>
+          <option value="yes">Yes — documentation provided</option>
+          <option value="partial">Yes — verbal disclosure only</option>
+          <option value="suspected">Suspected — no formal diagnosis</option>
+          <option value="no">No disclosed diagnosis</option>
+        </select>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-end">
+        <button class="btn btn-primary" onclick="goStep(1)">Begin assessment <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: Language / EAL ── -->
+    <div id="step1" class="hidden fade-in">
+      <div class="step-label">Step 2 of 6 — Language profile</div>
+      <h2><i class="ti ti-language" aria-hidden="true" style="color:var(--blue)"></i> Language profile</h2>
+      <p class="step-desc">EAL status is critical to accurate screening — many SEN indicators naturally overlap with the language acquisition process. This section adjusts scoring accordingly.</p>
+
+      <div class="section-card">
+        <div class="field-label">Primary language(s) spoken at home</div>
+        <input type="text" id="homeLang" placeholder="e.g. Mandarin, Arabic, Spanish">
+
+        <div class="field-label">Language of instruction at previous school</div>
+        <input type="text" id="prevLang" placeholder="e.g. French, English">
+
+        <div class="field-label">Is the student an EAL (English as an Additional Language) learner?</div>
+        <div class="eal-toggle">
+          <button class="eal-btn active" id="ealNo" onclick="setEAL(false)">No — English is primary / dominant language</button>
+          <button class="eal-btn" id="ealYes" onclick="setEAL(true)">Yes — EAL learner</button>
+        </div>
+
+        <div id="ealDetail" class="hidden" style="margin-top:12px">
+          <div class="field-label">Estimated English proficiency level</div>
+          <select id="ealLevel">
+            <option value="0">New to English (0–6 months exposure)</option>
+            <option value="1">Early acquisition (6–18 months)</option>
+            <option value="2">Developing (18 months–3 years)</option>
+            <option value="3">Consolidating (3–5 years)</option>
+            <option value="4">Fluent / near-native (5+ years)</option>
+          </select>
+
+          <div class="field-label">How long has the student been exposed to English?</div>
+          <select id="ealTime">
+            <option value="0">Less than 6 months</option>
+            <option value="0">6–12 months</option>
+            <option value="1">1–2 years</option>
+            <option value="2">2–4 years</option>
+            <option value="3">4+ years</option>
+          </select>
+
+          <div class="info-box warn" style="margin-top:12px">
+            <strong><i class="ti ti-alert-triangle" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"></i> EAL adjustment active.</strong> Indicators in language, literacy, and communication domains are weighted more lightly for early and developing EAL learners. Indicators that persist across the first language, or that are unrelated to language, remain at full weight.
+          </div>
+        </div>
+
+        <div id="noEalNote" class="info-box" style="margin-top:12px">
+          <i class="ti ti-info-circle" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"></i> Full standard weighting will be applied across all domains.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goStep(0)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+        <button class="btn btn-primary" onclick="goStep(2)">Continue <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: Learning & Academic ── -->
+    <div id="step2" class="hidden fade-in">
+      <div class="step-label">Step 3 of 6 — Learning &amp; academic skills</div>
+      <h2><i class="ti ti-book" aria-hidden="true" style="color:var(--blue)"></i> Domain 1: Learning &amp; academic skills</h2>
+      <p class="step-desc">Tick all indicators that have been observed or reported — through previous school reports, parent/guardian accounts, and admissions interview.</p>
+
+      <div class="section-card">
+        <div id="ealAcadNote" class="info-box warn hidden" style="margin-bottom:12px">
+          <i class="ti ti-language" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"></i> <strong>EAL adjustment active.</strong> Literacy indicators marked ★ carry reduced weighting for early/developing EAL learners.
+        </div>
+
+        <div class="section-label">Literacy <span class="pill pill-red">High weight</span></div>
+        <div id="lit-items"></div>
+
+        <div class="section-label">Numeracy <span class="pill pill-blue">Standard weight</span></div>
+        <div id="num-items"></div>
+
+        <div class="section-label">Learning pace &amp; retention <span class="pill pill-blue">Standard weight</span></div>
+        <div id="pace-items"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goStep(1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+        <button class="btn btn-primary" onclick="goStep(3)">Continue <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Social, Emotional, Communication ── -->
+    <div id="step3" class="hidden fade-in">
+      <div class="step-label">Step 4 of 6 — Social, emotional &amp; communication</div>
+      <h2><i class="ti ti-users" aria-hidden="true" style="color:var(--blue)"></i> Domain 2: Social, emotional &amp; communication</h2>
+      <p class="step-desc">Tick all indicators observed during interview, play/activity observation, or reported by parents/guardians.</p>
+
+      <div class="section-card">
+        <div id="ealSocNote" class="info-box warn hidden" style="margin-bottom:12px">
+          <i class="ti ti-language" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"></i> <strong>EAL adjustment active.</strong> Communication indicators marked ★ are reduced for early/developing EAL learners. Social and emotional indicators remain at full weight.
+        </div>
+
+        <div class="section-label">Communication &amp; language use <span class="pill pill-red" id="commWeightPill">High weight</span></div>
+        <div id="comm-items"></div>
+
+        <div class="section-label">Social interaction <span class="pill pill-blue">Standard weight</span></div>
+        <div id="soc-items"></div>
+
+        <div class="section-label">Emotional regulation <span class="pill pill-blue">Standard weight</span></div>
+        <div id="emo-items"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goStep(2)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+        <button class="btn btn-primary" onclick="goStep(4)">Continue <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- ── STEP 4: Attention, Physical, Behaviour ── -->
+    <div id="step4" class="hidden fade-in">
+      <div class="step-label">Step 5 of 6 — Attention, physical &amp; behaviour</div>
+      <h2><i class="ti ti-activity" aria-hidden="true" style="color:var(--blue)"></i> Domain 3: Attention, physical &amp; behaviour</h2>
+      <p class="step-desc">Tick all indicators observed or reported. Include admissions interview observations and any trial/taster session notes.</p>
+
+      <div class="section-card">
+        <div class="section-label">Attention &amp; executive function <span class="pill pill-red">High weight</span></div>
+        <div id="att-items"></div>
+
+        <div class="section-label">Fine &amp; gross motor skills <span class="pill pill-blue">Standard weight</span></div>
+        <div id="motor-items"></div>
+
+        <div class="section-label">Sensory processing <span class="pill pill-amber">Moderate weight</span></div>
+        <div id="sensory-items"></div>
+
+        <div class="section-label">Behaviour patterns <span class="pill pill-blue">Standard weight</span></div>
+        <div id="beh-items"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goStep(3)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+        <button class="btn btn-primary" onclick="goStep(5)">Calculate result <i class="ti ti-chart-bar" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- ── STEP 5: Results ── -->
+    <div id="step5" class="hidden fade-in">
+      <div class="step-label">Step 6 of 6 — Results</div>
+      <h2><i class="ti ti-chart-bar" aria-hidden="true" style="color:var(--blue)"></i> Screening result</h2>
+      <p class="step-desc" id="resultStudentName"></p>
+
+      <div id="resultBand" class="result-band"></div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Weighted score</div>
+          <div class="metric-val" id="totalScore">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Indicators flagged</div>
+          <div class="metric-val" id="totalFlags">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">EAL adjustment</div>
+          <div class="metric-val" id="ealApplied">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Highest-concern domain</div>
+          <div class="metric-val" id="topDomain" style="font-size:14px;padding-top:3px">—</div>
+        </div>
+      </div>
+
+      <!-- Domain breakdown -->
+      <div class="section-card">
+        <div class="section-label">Domain breakdown</div>
+        <div id="domainBars" style="margin-top:8px"></div>
+      </div>
+
+      <!-- Flagged indicators -->
+      <div class="section-card" id="flaggedCard">
+        <div class="section-label">Indicators flagged</div>
+        <ul id="flaggedList" style="font-size:13px;line-height:1.8;padding-left:1.2rem;margin-top:8px;color:var(--text)"></ul>
+      </div>
+
+      <!-- Recommended actions -->
+      <div class="section-card">
+        <div class="section-label">Recommended next steps</div>
+        <div id="actionList"></div>
+      </div>
+
+      <!-- Probability key -->
+      <div class="section-card">
+        <div class="section-label"><i class="ti ti-key" aria-hidden="true"></i> Probability key</div>
+        <div class="key-grid">
+          <div class="key-row">
+            <div class="key-swatch" style="background:var(--green-mid)"></div>
+            <div class="key-text"><strong>Low (0–24)</strong><br><span>SEN unlikely — monitor and review after the settling-in period</span></div>
+          </div>
+          <div class="key-row">
+            <div class="key-swatch" style="background:var(--amber-mid)"></div>
+            <div class="key-text"><strong>Monitor (25–49)</strong><br><span>Some indicators present — observe for 6–8 weeks and gather further evidence</span></div>
+          </div>
+          <div class="key-row">
+            <div class="key-swatch" style="background:var(--coral-mid)"></div>
+            <div class="key-text"><strong>Likely SEN (50–74)</strong><br><span>Multiple indicators — refer to SENCO and begin in-school assessment</span></div>
+          </div>
+          <div class="key-row">
+            <div class="key-swatch" style="background:var(--red-mid)"></div>
+            <div class="key-text"><strong>High probability (75–100)</strong><br><span>Strong indicators — recommend external assessment before or alongside enrolment</span></div>
+          </div>
+        </div>
+        <div class="disclaimer">
+          <i class="ti ti-info-circle" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"></i>
+          <strong>Important:</strong> This tool is a screening aid only. It does not constitute a diagnosis and should be used alongside professional judgement, previous school documentation, and — where appropriate — assessment by a qualified educational psychologist or relevant specialist. Results should be treated as confidential and stored securely in line with your school's data protection policy.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="resetAll()"><i class="ti ti-refresh" aria-hidden="true"></i> New assessment</button>
+        <button class="print-btn" onclick="window.print()"><i class="ti ti-printer" aria-hidden="true"></i> Print / save PDF</button>
+      </div>
+    </div>
+
+  </div><!-- /main-card -->
+</div><!-- /page-wrap -->
+
+<script>
+const state = { isEAL: false };
+const checked = {};
+
+const items = {
+  lit: [
+    { id:'l1', label:'Significant difficulty with reading accuracy or fluency (beyond EAL expectations)', w:4, ealW:2, ealFlag:true },
+    { id:'l2', label:'Unable to decode unfamiliar words phonetically ★', w:4, ealW:2, ealFlag:true },
+    { id:'l3', label:'Reading comprehension significantly below listening comprehension ★', w:3, ealW:1, ealFlag:true },
+    { id:'l4', label:'Persistent letter/number reversal beyond age 7 (b/d, p/q, 6/9)', w:3, ealW:3, ealFlag:false },
+    { id:'l5', label:'Difficulty with spelling that is inconsistent and unpredictable ★', w:3, ealW:1, ealFlag:true },
+    { id:'l6', label:'Slow, laboured handwriting with poor letter formation for age', w:2, ealW:2, ealFlag:false },
+    { id:'l7', label:'Avoids reading or reading-based tasks ★', w:2, ealW:1, ealFlag:true },
+    { id:'l8', label:'Difficulty rhyming or identifying syllables in words ★', w:3, ealW:1, ealFlag:true },
+    { id:'l9', label:'Reported history of reading difficulty in first language', w:4, ealW:4, ealFlag:false },
+  ],
+  num: [
+    { id:'n1', label:'Difficulty understanding basic number concepts (counting, quantities)', w:3, ealW:3, ealFlag:false },
+    { id:'n2', label:'Cannot recall basic number facts (addition/multiplication) despite repeated practice', w:3, ealW:3, ealFlag:false },
+    { id:'n3', label:'Difficulty telling the time or understanding sequencing', w:2, ealW:2, ealFlag:false },
+    { id:'n4', label:'Confuses mathematical symbols or spatial positioning in maths', w:2, ealW:2, ealFlag:false },
+    { id:'n5', label:'Reported difficulty with maths in first-language schooling', w:3, ealW:3, ealFlag:false },
+  ],
+  pace: [
+    { id:'p1', label:'Requires significantly more time than peers to complete tasks ★', w:3, ealW:2, ealFlag:true },
+    { id:'p2', label:'Difficulty retaining recently taught information ★', w:3, ealW:2, ealFlag:true },
+    { id:'p3', label:'Large gap between verbal ability and written output ★', w:3, ealW:1, ealFlag:true },
+    { id:'p4', label:'Inconsistent performance — understands one day, forgotten the next ★', w:3, ealW:2, ealFlag:true },
+    { id:'p5', label:'Parent/guardian reports child has always found learning harder than siblings/peers', w:2, ealW:2, ealFlag:false },
+  ],
+  comm: [
+    { id:'c1', label:'Echolalia or non-functional repetition of phrases ★', w:4, ealW:2, ealFlag:true },
+    { id:'c2', label:'Very limited expressive language for age in any language ★', w:4, ealW:2, ealFlag:true },
+    { id:'c3', label:'Does not use language for social purposes (requesting, commenting) ★', w:3, ealW:1, ealFlag:true },
+    { id:'c4', label:'Difficulty understanding verbal instructions in first language', w:4, ealW:4, ealFlag:false },
+    { id:'c5', label:'Poor narrative ability — difficulty telling a simple story in sequence ★', w:3, ealW:2, ealFlag:true },
+    { id:'c6', label:'Monotone or unusual prosody not explained by first-language transfer ★', w:2, ealW:1, ealFlag:true },
+    { id:'c7', label:'Selective mutism observed in familiar/comfortable settings ★', w:3, ealW:1, ealFlag:true },
+  ],
+  soc: [
+    { id:'s1', label:'Difficulty initiating or maintaining peer relationships ★', w:3, ealW:2, ealFlag:true },
+    { id:'s2', label:'Misreads social cues (facial expressions, tone, body language)', w:3, ealW:3, ealFlag:false },
+    { id:'s3', label:'Strong preference for solitary play or adult company over peer interaction', w:2, ealW:2, ealFlag:false },
+    { id:'s4', label:'Difficulty with cooperative or turn-taking games', w:2, ealW:2, ealFlag:false },
+    { id:'s5', label:'Very restricted or intense interests dominating conversation or play', w:3, ealW:3, ealFlag:false },
+    { id:'s6', label:'Does not engage in pretend or imaginative play (for developmental stage)', w:2, ealW:2, ealFlag:false },
+  ],
+  emo: [
+    { id:'e1', label:'Significant and frequent emotional meltdowns beyond developmental norms', w:3, ealW:3, ealFlag:false },
+    { id:'e2', label:'Extreme anxiety around change, transitions, or new situations ★', w:3, ealW:2, ealFlag:true },
+    { id:'e3', label:'Rigid thinking — significant distress when rules or routines are changed', w:3, ealW:3, ealFlag:false },
+    { id:'e4', label:'Persistent low mood, withdrawal, or tearfulness', w:2, ealW:2, ealFlag:false },
+    { id:'e5', label:'Disproportionate fear or phobia responses', w:2, ealW:2, ealFlag:false },
+    { id:'e6', label:'History of trauma, significant adverse life events, or frequent relocation', w:2, ealW:2, ealFlag:false },
+  ],
+  att: [
+    { id:'a1', label:'Cannot sustain attention on preferred tasks for age-appropriate duration', w:4, ealW:4, ealFlag:false },
+    { id:'a2', label:'Very easily distracted by minor stimuli (sounds, movement)', w:3, ealW:3, ealFlag:false },
+    { id:'a3', label:'Frequently loses belongings, forgets instructions, misses details', w:3, ealW:3, ealFlag:false },
+    { id:'a4', label:'Significant hyperactivity — cannot remain seated when required', w:3, ealW:3, ealFlag:false },
+    { id:'a5', label:'Impulsive — acts before thinking, difficulty waiting for turns', w:3, ealW:3, ealFlag:false },
+    { id:'a6', label:'Difficulty planning, organising, or starting tasks independently ★', w:3, ealW:2, ealFlag:true },
+    { id:'a7', label:'Inconsistent attention — on/off pattern within the same session', w:3, ealW:3, ealFlag:false },
+  ],
+  motor: [
+    { id:'m1', label:'Poor pencil grip or control affecting legibility', w:2, ealW:2, ealFlag:false },
+    { id:'m2', label:'Difficulty with scissors, buttons, or fine manipulation tasks for age', w:2, ealW:2, ealFlag:false },
+    { id:'m3', label:'Poor balance, coordination, or appears physically awkward', w:2, ealW:2, ealFlag:false },
+    { id:'m4', label:'Difficulty with ball skills, catching, or spatial/timing tasks', w:1, ealW:1, ealFlag:false },
+    { id:'m5', label:'Difficulty crossing the midline (e.g. transferring objects hand-to-hand)', w:2, ealW:2, ealFlag:false },
+  ],
+  sensory: [
+    { id:'se1', label:'Strong aversion to specific textures, sounds, lights, or smells', w:2, ealW:2, ealFlag:false },
+    { id:'se2', label:'Seeks intense sensory input — spinning, crashing, touching everything', w:2, ealW:2, ealFlag:false },
+    { id:'se3', label:'Covers ears, squints, or leaves situations due to sensory overload', w:2, ealW:2, ealFlag:false },
+    { id:'se4', label:'Unusual sensitivity to pain — very high or very low threshold', w:2, ealW:2, ealFlag:false },
+  ],
+  beh: [
+    { id:'b1', label:'Significant and frequent non-compliance not explained culturally', w:2, ealW:2, ealFlag:false },
+    { id:'b2', label:'Physical aggression or property destruction reported regularly', w:3, ealW:3, ealFlag:false },
+    { id:'b3', label:'Compulsive or repetitive behaviours (rocking, hand-flapping, rituals)', w:3, ealW:3, ealFlag:false },
+    { id:'b4', label:'Extreme risk-taking or lack of awareness of personal danger', w:2, ealW:2, ealFlag:false },
+    { id:'b5', label:'Very high levels of demand avoidance across all contexts', w:2, ealW:2, ealFlag:false },
+  ]
+};
+
+const domainLabels = {
+  lit:'Literacy', num:'Numeracy', pace:'Learning pace',
+  comm:'Communication', soc:'Social', emo:'Emotional',
+  att:'Attention', motor:'Motor skills', sensory:'Sensory', beh:'Behaviour'
+};
+
+const domainColours = {
+  'Literacy':'#E24B4A','Numeracy':'#378ADD','Learning pace':'#D85A30',
+  'Communication':'#BA7517','Social':'#185FA5','Emotional':'#993556',
+  'Attention':'#E24B4A','Motor skills':'#1D9E75','Sensory':'#7F77DD','Behaviour':'#D85A30'
+};
+
+function setEAL(v) {
+  state.isEAL = v;
+  document.getElementById('ealYes').classList.toggle('active', v);
+  document.getElementById('ealNo').classList.toggle('active', !v);
+  document.getElementById('ealDetail').classList.toggle('hidden', !v);
+  document.getElementById('noEalNote').classList.toggle('hidden', v);
+}
+
+function isEarlyEAL() {
+  if (!state.isEAL) return false;
+  const lvl = parseInt(document.getElementById('ealLevel').value || '4');
+  return lvl <= 2;
+}
+
+function getItemWeight(item) {
+  if (!state.isEAL || !item.ealFlag) return item.w;
+  if (isEarlyEAL()) return item.ealW;
+  return Math.round((item.w + item.ealW) / 2);
+}
+
+function renderItems(containerId, itemList) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  itemList.forEach(item => {
+    const w = getItemWeight(item);
+    const isChecked = !!checked[item.id];
+    const ealReduced = state.isEAL && item.ealFlag;
+    const row = document.createElement('div');
+    row.className = 'check-row';
+    row.innerHTML = `
+      <div class="check-box${isChecked ? ' checked' : ''}"></div>
+      <div class="check-label">
+        ${item.label}${ealReduced ? ' <span class="eal-tag">[EAL adjusted]</span>' : ''}
+        <div class="check-weight">Weighting: ${w} point${w !== 1 ? 's' : ''}</div>
+      </div>`;
+    row.onclick = () => {
+      checked[item.id] = !checked[item.id];
+      renderItems(containerId, itemList);
+    };
+    el.appendChild(row);
+  });
+}
+
+function renderAll() {
+  renderItems('lit-items', items.lit);
+  renderItems('num-items', items.num);
+  renderItems('pace-items', items.pace);
+  renderItems('comm-items', items.comm);
+  renderItems('soc-items', items.soc);
+  renderItems('emo-items', items.emo);
+  renderItems('att-items', items.att);
+  renderItems('motor-items', items.motor);
+  renderItems('sensory-items', items.sensory);
+  renderItems('beh-items', items.beh);
+
+  document.getElementById('ealAcadNote').classList.toggle('hidden', !state.isEAL);
+  document.getElementById('ealSocNote').classList.toggle('hidden', !state.isEAL);
+
+  const pill = document.getElementById('commWeightPill');
+  if (pill) {
+    pill.textContent = state.isEAL ? 'Adjusted weight' : 'High weight';
+    pill.className = state.isEAL ? 'pill pill-amber' : 'pill pill-red';
+  }
+}
+
+function getScore() {
+  let total = 0;
+  const domainScores = {};
+  Object.keys(items).forEach(key => {
+    const label = domainLabels[key];
+    let dScore = 0, dMax = 0;
+    items[key].forEach(item => {
+      const w = getItemWeight(item);
+      dMax += w;
+      if (checked[item.id]) { total += w; dScore += w; }
+    });
+    domainScores[label] = { score: dScore, max: dMax };
+  });
+  return { total, domainScores };
+}
+
+function getMaxScore() {
+  let m = 0;
+  Object.keys(items).forEach(k => {
+    items[k].forEach(i => { m += getItemWeight(i); });
+  });
+  return m;
+}
+
+function normalise(raw, max) {
+  return max > 0 ? Math.min(100, Math.round((raw / max) * 100)) : 0;
+}
+
+function goStep(n) {
+  for (let i = 0; i < 6; i++) {
+    const step = document.getElementById('step' + i);
+    step.classList.add('hidden');
+    step.classList.remove('fade-in');
+    const dot = document.getElementById('sd' + i);
+    dot.classList.remove('active', 'done');
+    if (i < n) dot.classList.add('done');
+    else if (i === n) dot.classList.add('active');
+  }
+  const target = document.getElementById('step' + n);
+  target.classList.remove('hidden');
+  setTimeout(() => target.classList.add('fade-in'), 10);
+  if (n >= 2 && n <= 4) renderAll();
+  if (n === 5) computeResult();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function computeResult() {
+  const { total, domainScores } = getScore();
+  const max = getMaxScore();
+  const norm = normalise(total, max);
+
+  const name = document.getElementById('stuName').value;
+  const grade = document.getElementById('stuGrade').value;
+  const age = document.getElementById('stuAge').value;
+  let studentDesc = 'Screening completed';
+  if (name) studentDesc += ' for ' + name;
+  if (grade) studentDesc += ' — ' + grade;
+  if (age) studentDesc += ' (' + age + ')';
+  document.getElementById('resultStudentName').textContent = studentDesc;
+
+  document.getElementById('totalScore').textContent = norm + ' / 100';
+  const flagCount = Object.values(checked).filter(Boolean).length;
+  document.getElementById('totalFlags').textContent = flagCount;
+  document.getElementById('ealApplied').textContent = state.isEAL ? (isEarlyEAL() ? 'Yes — full' : 'Yes — partial') : 'No';
+
+  let topDom = '', topPct = 0;
+  Object.entries(domainScores).forEach(([k, v]) => {
+    const pct = v.max > 0 ? v.score / v.max : 0;
+    if (pct > topPct) { topPct = pct; topDom = k; }
+  });
+  document.getElementById('topDomain').textContent = topDom || '—';
+
+  const band = document.getElementById('resultBand');
+  let bandClass, bandLabel, bandTitle, bandDesc;
+  if (norm < 25) {
+    bandClass = 'band-low'; bandLabel = 'Low probability';
+    bandTitle = 'SEN is unlikely at this stage';
+    bandDesc = 'The number and weight of indicators present is low. Recommend standard settling-in monitoring and a review at 6–8 weeks. If new concerns emerge once the student has settled, re-screen at that point.';
+  } else if (norm < 50) {
+    bandClass = 'band-monitor'; bandLabel = 'Monitor — some indicators present';
+    bandTitle = 'Further observation recommended';
+    bandDesc = 'Some indicators have been flagged. These may reflect a settling-in period, EAL acquisition, or the early stages of an emerging need. Recommend structured observation, regular parent-school communication, and a formal review before the end of the first half-term.';
+  } else if (norm < 75) {
+    bandClass = 'band-likely'; bandLabel = 'Likely SEN — referral recommended';
+    bandTitle = 'Multiple significant indicators identified';
+    bandDesc = 'A cluster of significant indicators is present across domains. Referral to the SENCO is strongly recommended prior to or immediately upon enrolment. An in-school learning support assessment and draft provision plan should be initiated in the first two weeks.';
+  } else {
+    bandClass = 'band-high'; bandLabel = 'High probability — specialist assessment advised';
+    bandTitle = 'Strong and widespread indicators identified';
+    bandDesc = 'A high number of weighted indicators are present across multiple domains. External assessment by an educational psychologist or relevant specialist is recommended. The admissions team should discuss the school\'s support capacity transparently with the family before confirming a place.';
+  }
+
+  band.className = 'result-band ' + bandClass;
+  band.innerHTML = `
+    <div class="band-label">${bandLabel}</div>
+    <div class="band-score">${norm}<span> / 100</span></div>
+    <div class="band-title">${bandTitle}</div>
+    <div class="band-desc">${bandDesc}</div>`;
+
+  const bars = document.getElementById('domainBars');
+  bars.innerHTML = '';
+  Object.entries(domainScores).forEach(([name, { score, max }]) => {
+    const pct = max > 0 ? Math.round((score / max) * 100) : 0;
+    const colour = domainColours[name] || '#185FA5';
+    bars.innerHTML += `
+      <div class="domain-row">
+        <div class="domain-name">${name}</div>
+        <div class="domain-bar-wrap"><div class="domain-bar-fill" style="width:${pct}%;background:${colour}"></div></div>
+        <div class="domain-pct">${pct}%</div>
+      </div>`;
+  });
+
+  const fl = document.getElementById('flaggedList');
+  fl.innerHTML = '';
+  let hasFlags = false;
+  Object.keys(items).forEach(k => {
+    items[k].forEach(item => {
+      if (checked[item.id]) {
+        hasFlags = true;
+        fl.innerHTML += `<li style="margin-bottom:4px">${item.label.replace(' ★','')}</li>`;
+      }
+    });
+  });
+  if (!hasFlags) {
+    fl.innerHTML = '<li style="list-style:none;color:var(--text-secondary);font-size:13px">No indicators flagged.</li>';
+  }
+
+  const actions = [];
+  if (norm >= 75) {
+    actions.push({ icon:'ti-file-text', t:'Request all previous school documentation', d:'Obtain all reports, IEPs, Educational Health Care Plans, and any psychologist or specialist reports from previous schools before confirming enrolment.' });
+    actions.push({ icon:'ti-user-search', t:'Recommend external assessment', d:'Refer to an educational psychologist or relevant specialist assessor. Share this screening report with the family and recommend assessment takes place before or alongside enrolment.' });
+    actions.push({ icon:'ti-school', t:'SENCO pre-admission consultation', d:'Arrange a meeting with the SENCO before a place is confirmed to assess the school\'s capacity to provide appropriate support and identify initial provision.' });
+    actions.push({ icon:'ti-users', t:'Admissions panel review', d:'Bring to the admissions panel for a supported decision. Discuss place offer conditions, transition plan, and resource implications.' });
+  } else if (norm >= 50) {
+    actions.push({ icon:'ti-school', t:'Refer to SENCO', d:'Share this screening report with the SENCO. Arrange an early in-school assessment and observation within the first two weeks of enrolment.' });
+    actions.push({ icon:'ti-file-text', t:'Request previous school documentation', d:'Obtain reports from previous school(s), particularly any learning support or intervention records.' });
+    actions.push({ icon:'ti-clipboard-list', t:'Draft initial learning support plan', d:'Prepare a draft provision plan for the student\'s first half-term, including differentiation strategies, monitoring checkpoints, and staff briefing notes.' });
+    actions.push({ icon:'ti-message-circle', t:'Parent/guardian consultation', d:'Arrange a meeting to discuss the screening findings sensitively, gather further background, and agree next steps together.' });
+  } else if (norm >= 25) {
+    actions.push({ icon:'ti-eye', t:'Monitor for first half-term', d:'Assign the class teacher to observe the student against the flagged indicators. Record observations systematically.' });
+    actions.push({ icon:'ti-calendar-event', t:'Schedule a half-term review', d:'Book a review meeting at 6–8 weeks to assess whether indicators persist, reduce, or intensify once the student has settled.' });
+    actions.push({ icon:'ti-school', t:'Inform SENCO informally', d:'Share the screening results with the SENCO so they are aware and can observe the student if relevant concerns are raised by staff.' });
+    if (state.isEAL) actions.push({ icon:'ti-language', t:'Implement EAL support plan', d:'Ensure appropriate EAL provision is in place. Re-screen specifically for SEN once English proficiency has developed sufficiently to allow clearer assessment.' });
+  } else {
+    actions.push({ icon:'ti-check', t:'Standard settling-in monitoring', d:'No immediate action required. Include in the standard 6–8 week settling-in review. File this screening record securely.' });
+    if (state.isEAL) actions.push({ icon:'ti-language', t:'EAL support plan', d:'Ensure EAL provision is in place. Revisit the SEN screening process if concerns emerge once the language barrier reduces.' });
+  }
+
+  const al = document.getElementById('actionList');
+  al.innerHTML = actions.map(a => `
+    <div class="action-item">
+      <div class="action-icon"><i class="ti ${a.icon}" aria-hidden="true" style="color:var(--teal);font-size:16px"></i></div>
+      <div>
+        <div class="action-title">${a.t}</div>
+        <div class="action-desc">${a.d}</div>
+      </div>
+    </div>`).join('');
+}
+
+function resetAll() {
+  Object.keys(checked).forEach(k => delete checked[k]);
+  document.getElementById('stuName').value = '';
+  document.getElementById('stuAge').value = '';
+  document.getElementById('stuGrade').value = '';
+  document.getElementById('stuSchool').value = '';
+  document.getElementById('stuDiag').value = '';
+  document.getElementById('homeLang').value = '';
+  document.getElementById('prevLang').value = '';
+  state.isEAL = false;
+  document.getElementById('ealNo').classList.add('active');
+  document.getElementById('ealYes').classList.remove('active');
+  document.getElementById('ealDetail').classList.add('hidden');
+  document.getElementById('noEalNote').classList.remove('hidden');
+  goStep(0);
+}
+</script>
+</body>
+</html>
